@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote  name="revived"
+           fetch="https://github.com/Project-Matrixx-Revived"
+           revision="refs/heads/17" />
+
+  <remote  name="revived-devices"
+           fetch="https://github.com/Matrixx-Revived-Devices"
+           revision="refs/heads/17" />
+
+  <remote  name="revived-gitlab"
+           fetch="https://gitlab.com/matrixxrevived"
+           revision="refs/heads/17" />
+
+  <!-- Upstream projects replaced by MatrixxRevived (removed by path) -->
+  <remove-project path="build/make" optional="true" />
+  <remove-project path="build/soong" optional="true" />
+  <remove-project path="art" optional="true" />
+  <remove-project path="bionic" optional="true" />
+  <remove-project path="bootable/recovery" optional="true" />
+  <remove-project path="device/lineage/sepolicy" optional="true" />
+  <remove-project path="external/arm-optimized-routines" optional="true" />
+  <remove-project path="external/bouncycastle" optional="true" />
+  <remove-project path="external/FadingEdgeLayout" optional="true" />
+  <remove-project path="external/jemalloc_new" optional="true" />
+  <remove-project path="external/scudo" optional="true" />
+  <remove-project path="frameworks/av" optional="true" />
+  <remove-project path="frameworks/base" optional="true" />
+  <remove-project path="frameworks/libs/systemui" optional="true" />
+  <remove-project path="frameworks/native" optional="true" />
+  <remove-project path="frameworks/opt/net/wifi" optional="true" />
+  <remove-project path="frameworks/opt/telephony" optional="true" />
+  <remove-project path="hardware/interfaces" optional="true" />
+  <remove-project path="kernel/configs" optional="true" />
+  <remove-project path="axion-sdk" optional="true" />
+  <remove-project path="lineage-sdk" optional="true" />
+  <remove-project path="matrixx-sdk" optional="true" />
+  <remove-project path="libcore" optional="true" />
+  <remove-project path="packages/apps/AppLocker" optional="true" />
+  <remove-project path="packages/apps/AxThemeStore" optional="true" />
+  <remove-project path="packages/apps/ColumbusService" optional="true" />
+  <remove-project path="packages/apps/MatrixxLab" optional="true" />
+  <remove-project path="packages/apps/DeskClock" optional="true" />
+  <remove-project path="packages/apps/Dialer" optional="true" />
+  <remove-project path="packages/apps/DocumentsUI" optional="true" />
+  <remove-project path="packages/apps/FaceUnlock" optional="true" />
+  <remove-project path="packages/apps/GameSpace" optional="true" />
+  <remove-project path="packages/apps/Launcher3" optional="true" />
+  <remove-project path="packages/apps/LineageParts" optional="true" />
+  <remove-project path="packages/apps/LMOFreeform" optional="true" />
+  <remove-project path="packages/apps/Matlog" optional="true" />
+  <remove-project path="packages/apps/Matrixx/Wallpapers" optional="true" />
+  <remove-project path="packages/apps/Messaging" optional="true" />
+  <remove-project path="packages/apps/OmniStyle" optional="true" />
+  <remove-project path="packages/apps/Settings" optional="true" />
+  <remove-project path="packages/apps/Sandbox" optional="true" />
+  <remove-project path="packages/apps/SettingsIntelligence" optional="true" />
+  <remove-project path="packages/apps/SetupWizard" optional="true" />
+  <remove-project path="packages/apps/ThemePicker" optional="true" />
+  <remove-project path="packages/apps/WallpaperPicker2" optional="true" />
+  <remove-project path="packages/inputmethods/LatinIME" optional="true" />
+  <remove-project path="packages/modules/Bluetooth" optional="true" />
+  <remove-project path="packages/modules/Connectivity" optional="true" />
+  <remove-project path="packages/modules/Permission" optional="true" />
+  <remove-project path="packages/modules/StatsD" optional="true" />
+  <remove-project path="packages/modules/Wifi" optional="true" />
+  <remove-project path="packages/services/AxQuickLook" optional="true" />
+  <remove-project path="packages/services/DeviceAsWebcam" optional="true" />
+  <remove-project path="packages/services/OmniJaws" optional="true" />
+  <remove-project path="packages/services/Telecomm" optional="true" />
+  <remove-project path="packages/services/Telephony" optional="true" />
+  <remove-project path="system/core" optional="true" />
+  <remove-project path="system/sepolicy" optional="true" />
+  <remove-project path="system/memory/libmeminfo" optional="true" />
+  <remove-project path="system/update_engine" optional="true" />
+  <remove-project path="system/vold" optional="true" />
+  <remove-project path="system/media" optional="true" />
+  <remove-project path="vendor/extras" optional="true" />
+  <remove-project path="vendor/matrixx" optional="true" />
+  <remove-project path="vendor/MatrixxOTA" optional="true" />
+  <remove-project path="vendor/pixel/gms" optional="true" />
+  <remove-project path="vendor/pixel/themepicker" optional="true" />
+  <remove-project path="vendor/pixel/launcher" optional="true" />
+  <remove-project path="vendor/pixel/sounds" optional="true" />
+  <remove-project path="vendor/google/overlays/ThemeIcons" optional="true" />
+  <remove-project path="vendor/bcr" optional="true" />
+  <remove-project path="vendor/lineage" optional="true" />
+  <remove-project path="packages/apps/Updater" optional="true" />
+  <remove-project path="packages/apps/Backgrounds" optional="true" />
+  <remove-project path="packages/overlays/Lineage" optional="true" />
+  <remove-project path="hardware/qcom/bt" optional="true" />
+  <remove-project path="hardware/qcom-caf/msm8996/audio" optional="true" />
+
+  <!-- MatrixxRevived projects -->
+  <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="revived" >
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="revived" >
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+  <project path="art" name="android_art" groups="pdk" remote="revived" />
+  <project path="bionic" name="android_bionic" groups="pdk" remote="revived" />
+  <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="revived" />
+  <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="revived" />
+  <project path="external/arm-optimized-routines" name="android_external_arm-optimized-routines" groups="pdk" remote="revived" />
+  <project path="external/bouncycastle" name="android_external_bouncycastle" groups="pdk" remote="revived" />
+  <project path="external/FadingEdgeLayout" name="external_FadingEdgeLayout" remote="revived" />
+  <project path="external/jemalloc_new" name="android_external_jemalloc_new" groups="pdk" remote="revived" />
+  <project path="external/scudo" name="android_external_scudo" groups="pdk" remote="revived" />
+  <project path="frameworks/av" name="android_frameworks_av" groups="pdk,sysui-studio" remote="revived" />
+  <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="revived" />
+  <project path="frameworks/libs/systemui" name="android_frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="revived" />
+  <project path="frameworks/native" name="android_frameworks_native" groups="pdk" remote="revived" />
+  <project path="frameworks/opt/net/wifi" name="android_frameworks_opt_net_wifi" groups="pdk,sysui-studio" remote="revived" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" groups="pdk,sysui-studio" remote="revived" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" groups="pdk,sysui-studio" remote="revived" />
+  <project path="kernel/configs" name="android_kernel_configs" groups="vts,pdk" remote="revived" />
+  <project path="axion-sdk" name="axion-sdk" remote="revived" />
+  <project path="lineage-sdk" name="android_lineage-sdk" remote="revived" />
+  <project path="matrixx-sdk" name="matrixx-sdk" remote="revived" />
+  <project path="libcore" name="android_libcore" groups="pdk" remote="revived" />
+  <project path="packages/apps/AppLocker" name="packages_apps_AppLocker" remote="revived" />
+  <project path="packages/apps/AxThemeStore" name="packages_apps_AxThemeStore" remote="revived" />
+  <project path="packages/apps/ColumbusService" name="android_packages_apps_ColumbusService" remote="revived" />
+  <project path="packages/apps/MatrixxLab" name="packages_apps_MatrixxLab" remote="revived" />
+  <project path="packages/apps/DeskClock" name="android_packages_apps_DeskClock" groups="pdk-fs" remote="revived" />
+  <project path="packages/apps/Dialer" name="android_packages_apps_Dialer" groups="pdk-fs" remote="revived" />
+  <project path="packages/apps/DocumentsUI" name="android_packages_apps_DocumentsUI" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/apps/FaceUnlock" name="packages_apps_FaceUnlock" remote="revived" />
+  <project path="packages/apps/GameSpace" name="android_packages_apps_GameSpace" remote="revived" />
+  <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="revived" />
+  <project path="packages/apps/LineageParts" name="android_packages_apps_LineageParts" remote="revived" />
+  <project path="packages/apps/LMOFreeform" name="android_packages_apps_LMOFreeform" remote="revived" />
+  <project path="packages/apps/Matlog" name="android_packages_apps_Matlog" remote="revived" />
+  <project path="packages/apps/Matrixx/Wallpapers" name="packages_apps_Matrixx_Wallpapers" remote="revived" />
+  <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" groups="pdk-fs" remote="revived" />
+  <project path="packages/apps/OmniStyle" name="android_packages_apps_OmniStyle" remote="revived" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="revived" />
+  <project path="packages/apps/Sandbox" name="android_packages_apps_Sandbox" remote="revived" />
+  <project path="packages/apps/SettingsIntelligence" name="android_packages_apps_SettingsIntelligence" groups="pdk-fs" remote="revived" />
+  <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="revived" />
+  <project path="packages/apps/ThemePicker" name="android_packages_apps_ThemePicker" groups="pdk-fs,sysui-studio" remote="revived" />
+  <project path="packages/apps/WallpaperPicker2" name="android_packages_apps_WallpaperPicker2" groups="pdk-fs,sysui-studio" remote="revived" />
+  <project path="packages/inputmethods/LatinIME" name="android_packages_inputmethods_LatinIME" groups="pdk-fs" remote="revived" />
+  <project path="packages/modules/Bluetooth" name="android_packages_modules_Bluetooth" groups="pdk" remote="revived" />
+  <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/modules/Permission" name="android_packages_modules_Permission" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/modules/StatsD" name="packages_modules_StatsD" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/modules/Wifi" name="android_packages_modules_Wifi" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="revived" />
+  <project path="packages/services/AxQuickLook" name="packages_services_AxQuickLook" remote="revived" />
+  <project path="packages/services/DeviceAsWebcam" name="android_packages_services_DeviceAsWebcam" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/services/OmniJaws" name="android_packages_services_OmniJaws" remote="revived" />
+  <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="packages/services/Telephony" name="android_packages_services_Telephony" groups="pdk-cw-fs,pdk-fs" remote="revived" />
+  <project path="system/core" name="android_system_core" groups="pdk" remote="revived" />
+  <project path="system/sepolicy" name="android_system_sepolicy" groups="pdk" remote="revived" />
+  <project path="system/memory/libmeminfo" name="system_memory_libmeminfo" groups="pdk" remote="revived" />
+  <project path="system/update_engine" name="android_system_update_engine" groups="pdk" remote="revived" />
+  <project path="system/vold" name="android_system_vold" groups="pdk" remote="revived" />
+  <project path="system/media" name="android_system_media" groups="pdk" remote="revived" />
+  <project path="vendor/extras" name="vendor_extras" remote="revived" />
+  <project path="vendor/matrixx" name="android_vendor_matrixx" remote="revived" />
+  <project path="vendor/MatrixxOTA" name="android_vendor_MatrixxRevivedOTA" remote="revived-devices" />
+  <project path="vendor/pixel/gms" name="vendor_pixel_gms" remote="revived-gitlab" />
+  <project path="vendor/pixel/themepicker" name="vendor_pixel_themepicker" remote="revived-gitlab" />
+  <project path="vendor/pixel/launcher" name="vendor_pixel_launcher" remote="revived-gitlab" />
+  <project path="vendor/pixel/sounds" name="vendor_pixel_sounds" remote="revived-gitlab" />
+  <project path="vendor/google/overlays/ThemeIcons" name="vendor_google_overlays_ThemeIcons" remote="revived" />
+  <project path="vendor/bcr" name="vendor_bcr" remote="revived" />
+</manifest>
