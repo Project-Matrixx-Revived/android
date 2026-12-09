@@ -36,15 +36,42 @@ m matrixx -j$(nproc --all)
 
 The flashable zip ends up in `out/target/product/<codename>/MatrixxRevived-*.zip`.
 
-### Build options
+### Build flags & overlays
 
-Set these in your device's `matrixx_<codename>.mk` or export them before building:
+Set these in your device's `matrixx_<codename>.mk`.
 
-| Flag | Values | What it does |
+| Flag | Example | What it does |
 |---|---|---|
-| `WITH_GMS` | `true` / `false` | Build with Google apps (Gapps) or vanilla |
-| `WITH_BCR` | `true` / `false` | Include Basic Call Recorder |
-| `TARGET_BOOT_ANIMATION_RES` | e.g. `1080` | Boot animation resolution |
+| `MATRIXX_MAINTAINER` | `YourName` | Maintainer name shown in the ROM |
+| `TARGET_INCLUDE_MATLOG` | `true` | Include the MatLog app |
+| `TARGET_CUSTOM_UDFPS` | `true` | Device has an under-display fingerprint sensor |
+| `WITH_GMS` | `true` | Build with Google apps |
+| `WITH_EXTRA_GAPPS` | `true` | Include extra Google apps in GMS builds |
+| `TARGET_INCLUDE_PIXEL_LAUNCHER` | `true` | Build Pixel Launcher |
+| `TARGET_DEFAULT_PIXEL_LAUNCHER` | `true` | Make Pixel Launcher the default |
+| `WITH_GMS_COMMS_SUITE` | `true` | Google Phone, Messages and Contacts |
+| `WITH_GMS_AICORE` | `true` | Google AICore |
+| `WITH_BCR` | `true` | Include Basic Call Recorder |
+| `SURFACE_FLINGER_BOOST` | `true` | Smoother scrolling and fewer frame drops; keeps the CPU slightly more awake |
+| `TARGET_OPTIMIZED_DEXOPT` | `true` | Optimized dexopt tuning (default `false`; recommended for high-end devices) |
+| `BYPASS_CHARGE_SUPPORTED` | `true` | Bypass charging |
+| `HBM_SUPPORTED` | `false` | High brightness mode |
+| `HBM_NODE` | `/sys/class/backlight/panel0-backlight/hbm_mode` | Sysfs node for HBM |
+| `USE_REALITY_ENGINE` | `true` | X Reality engine (careful on MediaTek: can cause a stuck display) |
+| `PRODUCT_NO_CAMERA` | `true` | Drop the default Aperture camera |
+
+SurfaceFlinger refresh rate categories:
+
+```make
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+```
+
+Limit the refresh rate on AOD and ambient display (SystemUI overlay, if supported):
+
+```xml
+<integer name="config_aodMaxRefreshRate">60</integer>
+```
 
 ## Becoming a maintainer
 
