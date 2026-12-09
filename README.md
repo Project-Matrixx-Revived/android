@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Matrixx-Revived-Devices/android_vendor_MatrixxRevivedOTA/17/assets/banner.jpg" width="720" alt="MatrixxRevived">
+  <img src="assets/banner.jpg" width="720" alt="MatrixxRevived">
 </p>
 
 # MatrixxRevived
