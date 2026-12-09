@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" width="720" alt="MatrixxRevived">
+  <img src="assets/matrixxrevived_logo.png" width="720" alt="MatrixxRevived">
 </p>
 
 # MatrixxRevived
