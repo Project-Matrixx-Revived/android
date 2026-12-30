@@ -76,6 +76,7 @@
   <remove-project path="system/update_engine" optional="true" />
   <remove-project path="system/vold" optional="true" />
   <remove-project path="system/media" optional="true" />
+  <remove-project path="system/security" optional="true" />
   <remove-project path="vendor/extras" optional="true" />
   <remove-project path="vendor/matrixx" optional="true" />
   <remove-project path="vendor/MatrixxOTA" optional="true" />
@@ -165,6 +166,7 @@
   <project path="system/update_engine" name="android_system_update_engine" groups="pdk" remote="revived" />
   <project path="system/vold" name="android_system_vold" groups="pdk" remote="revived" />
   <project path="system/media" name="android_system_media" groups="pdk" remote="revived" />
+  <project path="system/security" name="android_system_security" groups="pdk" remote="revived" />
   <project path="vendor/extras" name="vendor_extras" remote="revived" />
   <project path="vendor/matrixx" name="android_vendor_matrixx" remote="revived" />
   <project path="vendor/MatrixxOTA" name="android_vendor_MatrixxRevivedOTA" remote="revived-devices" />
